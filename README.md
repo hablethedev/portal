@@ -1,4 +1,4 @@
-## Portal 2: Actual Community Edition - Source tree
+## Portal 2: Hazel's Edition - Source tree
 
 Building instructions (currently only Windows is supported):
 1. Install Visual Studio 2010 SP1 and DirectX 9 SDK
