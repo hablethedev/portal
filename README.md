@@ -6,7 +6,8 @@ Building instructions (currently only Windows is supported):
 
    Make sure you have Git LFS installed and enabled, as library files are stored in LFS.
 3. Open the `portal2.sln` solution in Visual Studio.
-4. Build the solution.
+4. Select "Release" mode ("Debug" mode is slightly buggy / can sometimes not even work)
+5. Build the solution.
 
 ### Errors
 
