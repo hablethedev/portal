@@ -459,7 +459,7 @@ void ScriptInstallPreSpawnHook()
 {
 	if ( g_pScriptVM && !g_pScriptVM->ValueExists( "__ExecutePreSpawn" ) )
 	{
-		static const char *g_Script_spawn_helper = nullptr; // HAZEL
+		//static const char *g_Script_spawn_helper = nullptr; // HAZEL
 		g_pScriptVM->Run( g_Script_spawn_helper );
 	}
 }
