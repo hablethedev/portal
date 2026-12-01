@@ -3,6 +3,8 @@
 //
 //=============================================================================//
 
+// HAZEL - Now is SSaveLoadScreenshotLoadedInfo instead of SScreenshotLoadedInfo
+
 #include <time.h>
 #include "vsaveloadgamedialog.h"
 #include "vfooterpanel.h"
@@ -1210,9 +1212,9 @@ void SaveLoadGameDialog::ScreenshotLoaded( CUtlBuffer& tgaBuffer, const char* ps
 	m_nSaveGameImageId = nSaveGameImageId;
 }
 
-struct SScreenshotLoadedInfo
+struct SSaveLoadScreenshotLoadedInfo
 {
-	explicit SScreenshotLoadedInfo( FSAsyncStatus_t error=FSASYNC_OK )
+	explicit SSaveLoadScreenshotLoadedInfo( FSAsyncStatus_t error=FSASYNC_OK )
 	  : pszData( NULL ), nDataLen( 0 ), err( error ), wt( WT_SAVEGAME )
 	{}
 	char *pszData;
@@ -1222,12 +1224,12 @@ struct SScreenshotLoadedInfo
 	WINDOW_TYPE wt;
 };
 
-static CUtlQueue<SScreenshotLoadedInfo> g_screenshotLoadedInfoQueue;
+static CUtlQueue<SSaveLoadScreenshotLoadedInfo> g_screenshotLoadedInfoQueue;
 static CThreadMutex g_screenshotLoadedInfoQueueMutex;
 
 void ScreenshotLoaded( const FileAsyncRequest_t &asyncRequest, int numReadBytes, FSAsyncStatus_t err )
 {
-	SScreenshotLoadedInfo info( err );
+	SSaveLoadScreenshotLoadedInfo info( err );
 	info.sFilename = asyncRequest.pszFilename;
 	info.wt = (int)asyncRequest.pContext ? WT_SAVEGAME : WT_LOADGAME;
 
@@ -1453,7 +1455,7 @@ void SaveLoadGameDialog::RunFrame()
 	g_screenshotLoadedInfoQueueMutex.Lock();
 	while ( g_screenshotLoadedInfoQueue.Count() )
 	{
-		SScreenshotLoadedInfo info = g_screenshotLoadedInfoQueue.RemoveAtHead();
+		SSaveLoadScreenshotLoadedInfo info = g_screenshotLoadedInfoQueue.RemoveAtHead();
 
 		g_screenshotLoadedInfoQueueMutex.Unlock();
 

@@ -611,6 +611,7 @@ public:
 		sq_pop(m_hVM, 2);
 
 		// Initialization scripts & hookup
+		static const char *g_Script_init = nullptr; // HAZEL
 		Run( (const char *)g_Script_init, "init.nut" );
 
 		m_hOnCreateScopeFunc = LookupObject( "VSquirrel_OnCreateScope" );

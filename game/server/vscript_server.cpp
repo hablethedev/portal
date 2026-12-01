@@ -661,6 +661,7 @@ bool VScriptServerInit()
 
 				if ( scriptLanguage == SL_SQUIRREL )
 				{
+					static const char *g_Script_vscript_server = nullptr; // HAZEL
 					g_pScriptVM->Run( g_Script_vscript_server );
 				}
 
