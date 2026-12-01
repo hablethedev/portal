@@ -1547,8 +1547,8 @@ void CPortal_Base2D::NewLocation( const Vector &vOrigin, const QAngle &qAngles )
 	WakeNearbyEntities();
 
 	// Make sure it's not a floor portal... allowing those to punch creates a floor to floor exploit
-	if ( !IsFloorPortal() )
-	{
+	//if ( !IsFloorPortal() ) // HAZEL - Readd floor reportals
+	//{ // HAZEL - Readd floor reportals
 		if ( m_hLinkedPortal )
 		{
 			m_hLinkedPortal->WakeNearbyEntities();
@@ -1557,7 +1557,7 @@ void CPortal_Base2D::NewLocation( const Vector &vOrigin, const QAngle &qAngles )
 				m_hLinkedPortal->PunchAllPenetratingPlayers();
 			}
 		}
-	}
+	//} // HAZEL - Readd floor reportals
 
 	UpdateClientCheckPVS();
 
