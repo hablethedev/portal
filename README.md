@@ -1,5 +1,7 @@
 ## Portal 2: Hazel's Edition - Source tree
 
+A version of the 2026 Portal 2 source code that only has changes to make it nicer to work with. No enhancements here, check out [twobluecrows/portal](https://github.com/twobluecrows/portal) for that.
+
 Building instructions (currently only Windows is supported):
 1. Install Visual Studio 2010 SP1 and DirectX 9 SDK
 2. Clone this repository and run `build_portal2.bat`
